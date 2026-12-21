@@ -1,8 +1,7 @@
 ## 1. Entity Relationship Diagram (ERD)
 
-```mermaid
 erDiagram
-    USERS ||--o{ PERSONAL_ACCESS_TOKENS : "has many"
+    USERS ||--o{ PERSONAL_ACCESS_TOKENS : "morphs tokenable"
 
     USERS {
         bigint id PK
@@ -18,29 +17,27 @@ erDiagram
     PERSONAL_ACCESS_TOKENS {
         bigint id PK
         string tokenable_type "morphs"
-        bigint tokenable_id "FK, morphs"
+        bigint tokenable_id "morphs"
         text name
         string token UK "varchar(64)"
         text abilities "nullable"
-        timestamp last_used_at "nullable"
-        timestamp expires_at "nullable, index"
+        timestamp expires_at "nullable, idx"
         timestamp created_at
         timestamp updated_at
     }
 
     METRICS {
         bigint id PK
-        string node_id "varchar(120) - idx & unique"
-        timestamp collected_at "idx & unique"
+        string node_id "varchar(120) - unique & idx"
+        timestamp collected_at "unique & idx"
         decimal cpu_usage_pct "decimal(5,2)"
         bigint ram_total_bytes "unsigned"
         bigint ram_used_bytes "unsigned"
         decimal ram_used_pct "decimal(5,2)"
-        string disk_path "varchar(120), default '/' - unique"
+        string disk_path "varchar(120), default '/', unique"
         bigint disk_total_bytes "unsigned"
         bigint disk_used_bytes "unsigned"
         decimal disk_used_pct "decimal(5,2)"
         timestamp created_at
         timestamp updated_at
     }
-```
